@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Public API Explorer</p>
+                <h1>Country data that is faster to compare than the API site itself.</h1>
+                <p class="lede">Search any country, filter by region, and compare two places side by side using live data from REST Countries.</p>
+                <div class="hero-actions">
+                    <form id="search-form" class="search-form">
+                        <label class="sr-only" for="country-input">Search countries</label>
+                        <input id="country-input" name="query" type="text" placeholder="Try Japan, Brazil, or CA" autocomplete="off" />
+                        <button type="submit">Search</button>
+                    </form>
+                    <div class="chips" id="region-chips">
+                        <button type="button" class="chip active" data-region="africa">Africa</button>
+                        <button type="button" class="chip" data-region="americas">Americas</button>
+                        <button type="button" class="chip" data-region="asia">Asia</button>
+                        <button type="button" class="chip" data-region="europe">Europe</button>
+                        <button type="button" class="chip" data-region="oceania">Oceania</button>
+                    </div>
+                </div>
+            </div>
+            <aside class="hero-panel">
+                <div class="panel-card">
+                    <span class="panel-label">Live data source</span>
+                    <strong>REST Countries</strong>
+                    <p>Server-side timeout, cached responses, and clear error handling for bad input or upstream failures.</p>
+                </div>
+                <div class="panel-stats" id="hero-stats">
+                    <div>
+                        <span>Matches</span>
+                        <strong id="stat-count">0</strong>
+                    </div>
+                    <div>
+                        <span>Total population</span>
+                        <strong id="stat-population">0</strong>
+                    </div>
+                    <div>
+                        <span>Largest area</span>
+                        <strong id="stat-area">0</strong>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="toolbar">
+            <div>
+                <p class="section-label">Results</p>
+                <h2 id="results-title">Search a country to begin.</h2>
+            </div>
+            <p class="status" id="status-message">Ready.</p>
+        </section>
+
+        <section class="results-grid" id="results-grid"></section>
+
+        <section class="compare-section">
+            <div class="toolbar compact">
+                <div>
+                    <p class="section-label">Compare</p>
+                    <h2>Put two countries side by side.</h2>
+                </div>
+                <p class="status">Useful for quick decisions and travel planning.</p>
+            </div>
+            <form id="compare-form" class="compare-form">
+                <input id="compare-first" type="text" placeholder="First country or code" />
+                <input id="compare-second" type="text" placeholder="Second country or code" />
+                <button type="submit">Compare</button>
+            </form>
+            <div id="compare-output" class="compare-output empty">
+                <p>Enter two countries to compare population, area, capital, and region.</p>
+            </div>
+        </section>
+    </main>
+
+    <template id="country-card-template">
+        <article class="country-card">
+            <img class="country-flag" alt="" />
+            <div class="country-card-body">
+                <div class="country-topline">
+                    <h3></h3>
+                    <span></span>
+                </div>
+                <p class="country-official"></p>
+                <dl class="country-metrics"></dl>
+            </div>
+        </article>
+    </template>
+
+    <script src="/app.js"></script>
+</body>
+</html>
