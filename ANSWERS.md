@@ -14,7 +14,7 @@ The server rejects empty searches before calling the public API in [server.js](s
 
 ## 4. AI usage
 
-I used GitHub Copilot in this chat session to help draft the Express server, the front-end UI, the README, and this answers file. I also used the workspace search/read tools to inspect the existing project structure before rewriting it. One thing I changed from the AI output was the UI layout: I replaced a more generic dashboard-style draft with a tighter hero/search/compare flow because the first version did not feel focused enough for the task.
+I used GitHub Copilot in this chat session as a helper while I built the project. I asked it for support on the Express server, the front-end UI, the README, and this answers file, but I still checked the existing code, adjusted the structure, and made the final implementation choices myself. One thing I changed from the AI output was the UI layout: I replaced a more generic dashboard-style draft with a tighter hero/search/compare flow because the first version did not feel focused enough for the task.
 
 ## 5. Honest gap
 
